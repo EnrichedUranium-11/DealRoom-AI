@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Shield, Eye, Download, MessageSquare, AlertCircle } from "lucide-react";
 import { formatDateTime } from "@/lib/utils";

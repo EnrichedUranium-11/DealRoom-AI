@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { FileText, Download, Eye, CheckCircle2, Shield, Search } from "lucide-react";
 import { formatBytes, formatDate } from "@/lib/utils";

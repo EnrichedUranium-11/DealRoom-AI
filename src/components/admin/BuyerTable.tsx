@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { UserCheck, ShieldAlert, Mail, Lock } from "lucide-react";
 import { formatDate } from "@/lib/utils";

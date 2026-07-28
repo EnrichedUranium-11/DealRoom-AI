@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Bot, User, FileText, AlertTriangle, CheckCircle } from "lucide-react";
 import type { Message } from "@/stores/chatStore";

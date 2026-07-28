@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { X, Download, Shield, FileText } from "lucide-react";
 import type { DocumentItem } from "@/types/deal.types";

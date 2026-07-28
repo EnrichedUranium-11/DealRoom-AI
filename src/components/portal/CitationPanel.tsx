@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { X, FileText, ExternalLink, Quote } from "lucide-react";
 import type { Citation } from "@/types/ai.types";

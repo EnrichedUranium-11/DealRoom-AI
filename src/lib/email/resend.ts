@@ -21,7 +21,7 @@ export async function sendBuyerInviteEmail({
   }
 
   try {
-    const data = await resend.emails.send({
+    const response = await resend.emails.send({
       from: fromEmail,
       to: email,
       subject: `CONFIDENTIAL: Invited to Data Room — ${dealName}`,
@@ -38,7 +38,7 @@ export async function sendBuyerInviteEmail({
         </div>
       `,
     });
-    return { success: true, id: data.id };
+    return { success: true, id: response.data?.id };
   } catch (error) {
     console.error("Resend invite email failed:", error);
     return { success: false, error };
@@ -64,7 +64,7 @@ export async function sendEscalationNotification({
   }
 
   try {
-    const data = await resend.emails.send({
+    const response = await resend.emails.send({
       from: fromEmail,
       to: adminEmail,
       subject: `[ESCALATION REQUIRED] New Buyer Question — ${dealName} (${buyerFirm})`,
@@ -80,7 +80,7 @@ export async function sendEscalationNotification({
         </div>
       `,
     });
-    return { success: true, id: data.id };
+    return { success: true, id: response.data?.id };
   } catch (error) {
     console.error("Resend escalation notification failed:", error);
     return { success: false, error };

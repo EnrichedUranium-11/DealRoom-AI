@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from "recharts";
 

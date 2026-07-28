@@ -53,7 +53,7 @@ export async function GET(
       confidentialityText: doc.name,
     });
 
-    return new Response(watermarkedBuffer, {
+    return new Response(new Uint8Array(watermarkedBuffer), {
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${doc.name.replace(/[^a-zA-Z0-9._-]/g, "_")}"`,
