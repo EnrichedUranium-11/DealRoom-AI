@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #0A0A08;
+  --vault: #111110;
+  --chamber: #1A1A18;
+  --steel: #242422;
+  --iron: #2E2E2C;
+  
+  --ivory: #F5F4EF;
+  --parchment: #C8C7C0;
+  --slate: #7A7A75;
+  --ash: #4A4A47;
+  
+  --gold: #C9A84C;
+  --gold-light: #D4B96A;
+  --gold-dim: #8A7233;
+  --gold-glow: rgba(201, 168, 76, 0.08);
+  
+  --border-dim: #252524;
+  --border-mid: #333331;
+  --border-gold: rgba(201, 168, 76, 0.25);
+  
+  --radius: 2px;
+  --radius-sm: 1px;
+  --radius-lg: 4px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Institutional gold hairline */
+.gold-rule {
+  border-color: var(--gold);
+  border-width: 1px 0 0 0;
+  border-style: solid;
+}
+
+.gold-rule-vertical {
+  border-color: var(--gold);
+  border-width: 0 0 0 1px;
+  border-style: solid;
+}
+
+/* Tabular numbers for financial data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--obsidian); }
+::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+/* Typography */
+.type-display {
+  font-size: 2.25rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ivory);
+}
+
+.type-heading {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.type-eyebrow {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.type-body {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--parchment);
+}
+
+.type-data {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-caption {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: var(--slate);
+  letter-spacing: 0.02em;
+}
+
+/* Component Patterns */
+.card-vault {
+  background: var(--vault);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius);
+  transition: border-color 150ms ease;
+}
+
+.card-vault:hover {
+  border-color: var(--border-mid);
+}
+
+.card-vault.card-selected {
+  border-color: var(--border-gold);
+  background: var(--gold-glow);
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--obsidian);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  padding: 0.625rem 1.5rem;
+  border: none;
+  transition: background 150ms ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary:hover { background: var(--gold-light); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--border-gold);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  padding: 0.5625rem 1.5rem;
+  transition: all 150ms ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-secondary:hover {
+  background: var(--gold-glow);
+  border-color: var(--gold);
+}
+
+.btn-danger {
+  background: transparent;
+  color: #E57373;
+  border: 1px solid rgba(229, 115, 115, 0.25);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  padding: 0.5625rem 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-danger:hover {
+  background: rgba(124, 45, 45, 0.3);
+}
+
+.input-vault {
+  background: var(--iron);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius);
+  color: var(--ivory);
+  font-size: 0.875rem;
+  padding: 0.625rem 0.875rem;
+  transition: border-color 150ms ease;
+  outline: none;
+  width: 100%;
+}
+.input-vault:focus {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+.input-vault::placeholder { color: var(--ash); }
+
+.badge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.1875rem 0.5rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+}
+.badge-active   { background: rgba(45,106,79,0.3);   color: #6EE7B7; border: 1px solid rgba(45,106,79,0.5); }
+.badge-draft    { background: rgba(74,74,71,0.3);    color: var(--slate); border: 1px solid var(--border-mid); }
+.badge-closed   { background: rgba(124,45,45,0.3);   color: #FCA5A5; border: 1px solid rgba(124,45,45,0.5); }
+.badge-open     { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--border-gold); }
